@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload Profile Picture</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="card">
+        <header>
+            <h1>Upload Profile Picture</h1>
+            <p class="note">Choose an image and it will be saved in your browser (Local Storage).</p>
+        </header>
+
+        <section class="uploader">
+            <label for="imageInput" class="file-label">Choose Image</label>
+            <input type="file" id="imageInput" accept="image/*" aria-label="Choose a profile image" />
+            <button id="removeButton" class="btn danger" aria-label="Remove saved image">Remove Image</button>
+        </section>
+
+        <section id="preview" class="preview" aria-live="polite">
+            <div class="placeholder">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5z" stroke="#777" stroke-width="1.5"/>
+                    <path d="M4 20c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#777" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <p>No profile image</p>
+            </div>
+        </section>
+
+        <footer class="hint">Tip: You can change the image anytime; it will remain even after refresh.</footer>
+    </main>
+
+    <script>
+        const imageInput = document.getElementById("imageInput");
+        const preview = document.getElementById("preview");
+
+        // Load saved image from local storage on page load
+        const savedImage = localStorage.getItem("profileImage");
+        if (savedImage) {
+            const img = document.createElement("img");
+            img.src = savedImage;
+            preview.innerHTML = "";
+            preview.appendChild(img);
+        }
+
+        imageInput.addEventListener("change", function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    const img = document.createElement("img");
+                    img.src = e.target.result;
+
+                    // Clear preview box and show new image
+                    preview.innerHTML = "";
+                    preview.appendChild(img);
+
+                    // Save image to local storage
+                    localStorage.setItem("profileImage", e.target.result);
+                };
+
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>

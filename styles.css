@@ -1,0 +1,113 @@
+/* Basic layout and card */
+:root{
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --accent: #4a90e2;
+    --danger: #e05b5b;
+    --text: #333;
+}
+
+html,body{
+    height:100%;
+    margin:0;
+    background:var(--bg);
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    color:var(--text);
+}
+
+.card{
+    max-width:420px;
+    margin:48px auto;
+    padding:24px;
+    background:var(--card);
+    border-radius:12px;
+    box-shadow:0 8px 28px rgba(25,25,40,.06);
+}
+
+header h1{
+    margin:0 0 8px 0;
+    font-size:1.35rem;
+}
+.note{
+    font-size:.9rem;
+    color:#666;
+    margin-top:4px;
+}
+
+.uploader{
+    display:flex;
+    gap:12px;
+    margin-top:18px;
+    align-items:center;
+}
+
+.file-label{
+    appearance:none;
+    cursor:pointer;
+    padding:10px 14px;
+    border-radius:8px;
+    background:var(--accent);
+    color:white;
+    font-weight:600;
+}
+
+input[type="file"]{
+    display:none; /* hidden, we use the label for styling */
+}
+
+.btn{
+    padding:8px 12px;
+    border-radius:8px;
+    border:1px solid rgba(0,0,0,.06);
+    background:#fff;
+    cursor:pointer;
+}
+
+.btn.danger{
+    background:var(--danger);
+    color:#fff;
+    border-color:rgba(0,0,0,0.06);
+}
+
+.preview{
+    margin-top:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:200px;
+    border-radius:12px;
+    background:linear-gradient(180deg, rgba(250,250,250,1) 0%, rgba(246,248,251,1) 100%);
+    border:1px dashed #ddd;
+}
+
+.preview.drag{
+    border-color: var(--accent);
+    box-shadow: 0 4px 16px rgba(74,144,226, 0.12);
+}
+
+.preview img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.placeholder{
+    display:flex;
+    gap:12px;
+    flex-direction:column;
+    align-items:center;
+    color:#777;
+}
+
+.hint{
+    margin-top:14px;
+    font-size:.85rem;
+    color:#666;
+}
+
+@media (max-width:480px){
+    .card{ margin:20px; }
+    .uploader{ flex-direction:column; gap:8px; align-items:flex-start }
+    .preview{ height:160px }
+}
